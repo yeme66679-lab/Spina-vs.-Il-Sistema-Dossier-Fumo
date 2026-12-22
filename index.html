@@ -207,6 +207,12 @@
       width: 100%;
       height: 100%;
     }
+    .tc-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+    }
     .tc-btn {
       flex: 1 1 0;
       min-height: 82px;
@@ -238,11 +244,19 @@
       background: linear-gradient(145deg, #b45309, #78350f);
       border-color: #f59e0b;
     }
+    .tc-grass {
+      background: linear-gradient(145deg, #65a30d, #166534);
+      border-color: #a3e635;
+    }
+    .tc-actions .tc-btn { min-width: 0; min-height: 0; padding: 4px; font-size: 10px; }
+    .tc-actions .tc-btn .icon { font-size: 20px; }
 
     @media (min-width: 768px) {
       #game-wrap { flex: 1 1 auto; max-height: none; }
       #touch-controls { flex: 0 0 auto; min-height: 0; grid-template-columns: auto auto; justify-content: space-between; }
       .tc-btn { width: 104px; min-height: 66px; flex: none; }
+      .tc-actions { width: 220px; height: auto; }
+      .tc-actions .tc-btn { width: auto; min-height: 56px; flex: initial; }
     }
     @media (orientation: landscape) and (max-height: 540px) {
       #hud { padding: 4px 10px; gap: 3px; }
@@ -257,6 +271,9 @@
       }
       .tc-btn { width: 84px; min-height: 56px; height: 56px; font-size: 11px; border-radius: 14px; flex: none; }
       .tc-btn .icon { font-size: 19px; }
+      .tc-actions { width: 184px; height: 116px; }
+      .tc-actions .tc-btn { width: auto; height: auto; min-height: 0; flex: initial; font-size: 9px; }
+      .tc-actions .tc-btn .icon { font-size: 16px; }
     }
 
     /* Modali */
@@ -330,6 +347,28 @@
       line-height: 1.48;
       font-size: 13.5px;
       font-weight: 600;
+    }
+    .intro-scene {
+      display: block;
+      width: 100%;
+      max-height: 150px;
+      margin: 8px auto;
+      border-radius: 10px;
+      background: linear-gradient(#bae6fd, #d9f99d);
+    }
+    .key-guide {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .key-guide span {
+      padding: 6px 8px;
+      border: 1px solid rgba(22, 101, 52, 0.25);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      font-weight: 800;
     }
     .paper-box h3 { margin: 0 0 6px; font-size: 15px; color: #9a3412; font-weight: 900; }
     .btn-primary {
@@ -506,12 +545,18 @@
         <span class="icon">▶</span><span>DX</span>
       </button>
     </div>
-    <div class="tc-cluster">
+    <div class="tc-cluster tc-actions">
       <button type="button" class="tc-btn tc-smoke" id="tc-smoke" aria-label="Spuff">
         <span class="icon">💨</span><span id="tc-smoke-label">FUMO (5)</span>
       </button>
+      <button type="button" class="tc-btn" id="tc-crouch" aria-label="Abbassati">
+        <span class="icon">⬇</span><span>ABBASSATI</span>
+      </button>
       <button type="button" class="tc-btn tc-jump" id="tc-jump" aria-label="Salta">
         <span class="icon">▲</span><span>SALTA</span>
+      </button>
+      <button type="button" class="tc-btn tc-grass" id="tc-grass" aria-label="Spara erba" style="display:none;">
+        <span class="icon">🌿</span><span>SPARA ERBA</span>
       </button>
     </div>
   </footer>
@@ -525,16 +570,45 @@
       </div>
       <div class="modal-body">
         <div class="paper-box">
-          <h3>📁 DOSSIER FUMO — CAMPAGNA COMPLETA</h3>
+          <h3>📖 LA STORIA — SALVA I TRE GATTI!</h3>
+          <svg class="intro-scene" viewBox="0 0 520 150" role="img" aria-label="Spina e i suoi tre gatti vengono rapiti su un furgone; Spina cade e si mette in viaggio per salvarli">
+            <rect x="0" y="115" width="520" height="35" fill="#65a30d"/>
+            <circle cx="45" cy="28" r="18" fill="#fde047"/>
+            <path d="M56 100h190V54h-62l-24-22H70z" fill="#334155" stroke="#0f172a" stroke-width="4"/>
+            <path d="M184 55h50v31h-50z" fill="#bae6fd" stroke="#0f172a" stroke-width="3"/>
+            <text x="95" y="78" fill="#f8fafc" font-size="16" font-weight="bold">FURGONE</text>
+            <circle cx="100" cy="111" r="14" fill="#111827"/><circle cx="214" cy="111" r="14" fill="#111827"/>
+            <circle cx="282" cy="100" r="12" fill="#f5cba7"/><path d="M269 95h26l-4-10h-18z" fill="#b45309"/>
+            <path d="M279 87l5-7 6 8" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+            <path d="M276 112l-8 12m21-12 8 12" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M250 83l14 8m-19 4 14 2" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#f8fafc" stroke="#475569" stroke-width="2">
+              <path d="M350 102l-8-13 15 5 15-5-7 14a18 18 0 0 1-15 0z"/>
+              <path d="M401 102l-8-13 15 5 15-5-7 14a18 18 0 0 1-15 0z"/>
+              <path d="M452 102l-8-13 15 5 15-5-7 14a18 18 0 0 1-15 0z"/>
+            </g>
+            <text x="350" y="135" text-anchor="middle" fill="#14532d" font-size="8.5" font-weight="bold">PIUMETTA</text>
+            <text x="405" y="135" text-anchor="middle" fill="#14532d" font-size="8.5" font-weight="bold">KARMA</text>
+            <text x="460" y="135" text-anchor="middle" fill="#14532d" font-size="8.5" font-weight="bold">STELLOIDE</text>
+          </svg>
           <p style="margin:6px 0;">
-            <b>33 livelli progressivi</b> dal 1 al 33. Nei livelli dispari ti segue lo <b>spinello compagno scudo</b>; nei livelli con numeri primi piove <b>glitter rosa</b>; dal livello 7 compaiono i <b>Portali degli Illuminati</b>!
+            Spina viene rapita insieme ai suoi tre gatti, ma riesce a cadere dal furgone prima che parta. Ora deve attraversare i <b>33 livelli</b> e superare gli omini col cappello nero per ritrovarli e salvarli!
           </p>
           <p style="margin:6px 0;">
-            Salva <b>Piumetta</b> (Liv. 7), <b>Karma</b> (Liv. 18) e <b>Stelloide</b> (Liv. 33). Doppio tocco su un'area vuota per il fullscreen orizzontale.
+            Salva <b>Piumetta</b> (Liv. 7), <b>Karma</b> (Liv. 18) e <b>Stelloide</b> (Liv. 33). Nei livelli pari puoi sparare erba per eliminare i nemici.
           </p>
+          <h3 style="margin:12px 0 4px;">🎮 TASTI</h3>
+          <div class="key-guide">
+            <span>← → / A D — Muovi</span>
+            <span>SPAZIO / ↑ / W — Salta (doppio salto)</span>
+            <span>↓ / S — Abbassati</span>
+            <span>F / E / SHIFT — Spuff di fumo</span>
+            <span>G — Spara erba (livelli pari)</span>
+            <span>Touch — Usa i pulsanti sullo schermo</span>
+          </div>
         </div>
         <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
-          <span class="info-chip">💨 Spinello scudo (dispari)</span>
+          <span class="info-chip">🛡️ Compagno scudo (dispari)</span>
           <span class="info-chip">✨ Glitter rosa (primi)</span>
           <span class="info-chip">▲ Portali Illuminati (7+)</span>
           <span class="info-chip">🐱 3 Gatti SVG</span>
@@ -996,6 +1070,7 @@
     var glitterDrops = [];
     var flyingEnemies = [];
     var planeTrails = [];
+    var grassShots = [];
     var dayClock = 0;
     var weatherIntensity = 0;
     var targetWeatherIntensity = 1;
@@ -1144,7 +1219,7 @@
           if (rng() < enemyChance) {
             var pool = num >= 5 ? ['drone', 'lizard', 'pizza', 'hatman', 'cctv'] : ['drone', 'lizard', 'pizza', 'cctv'];
             var chosenKind = pool[Math.floor(rng() * pool.length)];
-            var enW = chosenKind === 'lizard' ? 34 : 28;
+            var enW = chosenKind === 'lizard' ? 34 : (chosenKind === 'hatman' ? 38 : 28);
             var enH = chosenKind === 'lizard' ? 20 : (chosenKind === 'hatman' ? 40 : (chosenKind === 'pizza' ? 28 : 26));
             var baseSpd = chosenKind === 'hatman' ? 0.92 : (chosenKind === 'pizza' ? 1.3 : 1.15);
             enemies.push({
@@ -1208,8 +1283,9 @@
 
     var player = { x: 40, y: 235, w: 26, h: 48, vx: 0, vy: 0, facing: 1, onGround: false, jumpsLeft: 2, maxJumps: 2, invuln: 0, runFrame: 0 };
     var joint = { x: 12, y: 220, active: level.oddShield };
-    var keys = { left: false, right: false };
+    var keys = { left: false, right: false, down: false };
     var jumpQueued = false;
+    var grassCooldown = 0;
 
     initAmbientParticles(level.weather, level.primeGlitter);
     flyingEnemies = level.flyers;
@@ -1217,7 +1293,8 @@
     function resetPlayerToSpawn() {
       player.x = checkpointReached ? checkpointX : spawnPoint.x;
       player.y = checkpointReached ? checkpointY : spawnPoint.y;
-      player.vx = 0; player.vy = 0; player.onGround = false;
+      player.vx = 0; player.vy = 0; player.h = 48; player.crouching = false; player.onGround = false;
+      keys.down = false;
       player.jumpsLeft = player.maxJumps; player.invuln = 120;
       joint.x = player.x - player.facing * 26; joint.y = player.y - 6;
       camX = Math.max(0, Math.min(level.width - viewW, player.x - viewW * 0.22));
@@ -1230,6 +1307,8 @@
       level = buildLevel(currentLevelNum);
       flyingEnemies = level.flyers;
       planeTrails = [];
+      grassShots = [];
+      grassCooldown = 0;
       initAmbientParticles(level.weather, level.primeGlitter);
       checkpointX = 40; checkpointY = 235; checkpointReached = false; checkpointsHitCount = 0;
       lives = 3; levelScore = 0; smokeEnergy = 100; spuffs = MAX_BASE_SPUFFS;
@@ -1262,6 +1341,7 @@
       document.getElementById('hud-coins').textContent = '🪙 ' + save.coins;
       document.getElementById('hud-docs').textContent = '📄 ' + gotDocs + '/' + totalDocs;
       document.getElementById('hud-score').textContent = 'PTS ' + (save.totalScore + levelScore);
+      document.getElementById('tc-grass').style.display = level.num % 2 === 0 ? 'flex' : 'none';
       document.getElementById('hud-smoke').style.width = Math.max(0, Math.min(100, smokeEnergy)) + '%';
       document.getElementById('hud-spuffs').textContent = '💨 SPUFF ' + spuffs;
       document.getElementById('tc-smoke-label').textContent = 'FUMO (' + spuffs + ')';
@@ -1294,6 +1374,18 @@
       }
       persistSave(false);
       updateHUD();
+    }
+
+    function triggerGrassShot() {
+      if (mode !== 'playing' || level.num % 2 !== 0 || grassCooldown > 0) return;
+      grassShots.push({
+        x: player.x + player.w / 2 + player.facing * 20,
+        y: player.y + player.h * 0.52,
+        vx: player.facing * 8.5,
+        life: 75
+      });
+      grassCooldown = 18;
+      spawnSmoke(player.x + player.w / 2 + player.facing * 18, player.y + player.h * 0.52, 4, '#a3e635', 1.1, 4);
     }
 
     function triggerSmokePuff() {
@@ -1371,11 +1463,19 @@
       if (buffs.slow > 0) buffs.slow--;
       if (buffs.jump > 0) buffs.jump--;
       if (buffs.smoke > 0) buffs.smoke--;
+      if (grassCooldown > 0) grassCooldown--;
       if (player.invuln > 0) player.invuln--;
       smokeEnergy = Math.min(100, smokeEnergy + (buffs.smoke > 0 ? 1.5 : 0.25));
 
+      var shouldCrouch = keys.down;
+      if (shouldCrouch !== Boolean(player.crouching)) {
+        if (shouldCrouch) { player.y += player.h - 32; player.h = 32; }
+        else { player.y -= 48 - player.h; player.h = 48; }
+        player.crouching = shouldCrouch;
+      }
+
       var windPenalty = level.weather === 'wind' ? 0.65 : 0;
-      var moveSpd = level.snowBiome ? 4.35 : 3.9;
+      var moveSpd = player.crouching ? 2.3 : (level.snowBiome ? 4.35 : 3.9);
       if (keys.left && !keys.right) { player.vx = -moveSpd; player.facing = -1; player.runFrame += 0.25; }
       else if (keys.right && !keys.left) { player.vx = Math.max(1.8, moveSpd - windPenalty); player.facing = 1; player.runFrame += 0.25; }
       else { player.vx *= level.snowBiome ? 0.9 : 0.72; if (Math.abs(player.vx) < 0.1) player.vx = 0; }
@@ -1505,7 +1605,7 @@
           if (fe.x < fe.minX || fe.x > fe.maxX) fe.vx *= -1;
           if (fe.kind === 'plane') {
             fe.trailTimer++;
-            if (fe.trailTimer % 5 === 0) planeTrails.push({ x: fe.x + (fe.vx >= 0 ? -4 : fe.w + 4), y: fe.y + fe.h * 0.55, r: 7, life: 115, maxLife: 115 });
+            if (fe.trailTimer % 10 === 0) planeTrails.push({ x: fe.x + (fe.vx >= 0 ? -4 : fe.w + 4), y: fe.y + fe.h * 0.55, r: 4, life: 48, maxLife: 48 });
           }
         }
         if (player.x + player.w - 3 > fe.x && player.x + 3 < fe.x + fe.w && player.y + player.h > fe.y && player.y < fe.y + fe.h) {
@@ -1515,10 +1615,35 @@
         }
       });
 
+      for (var si = grassShots.length - 1; si >= 0; si--) {
+        var shot = grassShots[si];
+        shot.x += shot.vx; shot.life--;
+        var shotHit = false;
+        for (var ei = 0; ei < level.enemies.length; ei++) {
+          var enemy = level.enemies[ei];
+          if (enemy.alive && shot.x >= enemy.x && shot.x <= enemy.x + enemy.w && shot.y >= enemy.y && shot.y <= enemy.y + enemy.h) {
+            enemy.alive = false; levelScore += 150; save.enemiesDefeated++; sfx.stomp();
+            spawnSmoke(enemy.x + enemy.w / 2, enemy.y + enemy.h / 2, 14, '#86efac', 2.8, 9);
+            shotHit = true; break;
+          }
+        }
+        if (!shotHit) {
+          for (var fi = 0; fi < flyingEnemies.length; fi++) {
+            var flyer = flyingEnemies[fi];
+            if (flyer.alive && shot.x >= flyer.x && shot.x <= flyer.x + flyer.w && shot.y >= flyer.y && shot.y <= flyer.y + flyer.h) {
+              flyer.alive = false; levelScore += 180; save.enemiesDefeated++; sfx.stomp();
+              spawnSmoke(flyer.x + flyer.w / 2, flyer.y + flyer.h / 2, 14, '#86efac', 2.8, 9);
+              shotHit = true; break;
+            }
+          }
+        }
+        if (shotHit || shot.life <= 0 || shot.x < camX - 40 || shot.x > camX + viewW + 80) grassShots.splice(si, 1);
+      }
+
       for (var ti = planeTrails.length - 1; ti >= 0; ti--) {
         var tr = planeTrails[ti];
-        tr.life--; tr.r += 0.03;
-        if (tr.life > 12 && Math.hypot(player.x + player.w / 2 - tr.x, player.y + player.h / 2 - tr.y) < tr.r + 9) {
+        tr.life--; tr.r += 0.01;
+        if (tr.life > 6 && Math.hypot(player.x + player.w / 2 - tr.x, player.y + player.h / 2 - tr.y) < tr.r + 6) {
           handleHit('Toccata la scia letale!'); planeTrails.splice(ti, 1); continue;
         }
         if (tr.life <= 0) planeTrails.splice(ti, 1);
@@ -1554,7 +1679,7 @@
       ctx.save();
       ctx.translate(x + player.w / 2, y + player.h);
       ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.ellipse(0, 1, 13, 3.5, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.scale(player.facing, 1);
+      ctx.scale(player.facing, player.crouching ? 0.72 : 1);
 
       // Slittino automatico nei biomi nevosi
       if (level.snowBiome) {
@@ -1616,7 +1741,8 @@
       } else if (en.kind === 'hatman') {
         ctx.fillStyle = '#18181b'; ctx.beginPath(); ctx.moveTo(-9, 18); ctx.lineTo(-7, -2); ctx.lineTo(7, -2); ctx.lineTo(9, 18); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#e7d5c0'; ctx.beginPath(); ctx.arc(1, -6, 7.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#d6b497'; ctx.beginPath(); ctx.ellipse(9.5, -5, 5.2, 3.2, 0.12, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d6b497'; ctx.beginPath(); ctx.moveTo(6, -9); ctx.quadraticCurveTo(13, -12, 17, -7); ctx.lineTo(22, -4); ctx.lineTo(17, -1); ctx.quadraticCurveTo(10, -2, 6, -3); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#8b5e46'; ctx.beginPath(); ctx.arc(18, -4, 1.1, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#09090b'; ctx.fillRect(-12, -13, 24, 3.5); ctx.fillRect(-8, -22, 16, 10);
         ctx.fillStyle = '#b91c1c'; ctx.fillRect(-8, -14.5, 16, 2);
       } else if (en.kind === 'pizza') {
@@ -1728,8 +1854,14 @@
 
       planeTrails.forEach(function (tr) {
         var al = Math.max(0, tr.life / tr.maxLife);
-        ctx.fillStyle = 'rgba(248,113,113,' + (al * 0.45) + ')';
-        ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r + 2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(248,113,113,' + (al * 0.35) + ')';
+        ctx.beginPath(); ctx.arc(tr.x, tr.y, tr.r, 0, Math.PI * 2); ctx.fill();
+      });
+      grassShots.forEach(function (shot) {
+        ctx.save(); ctx.translate(shot.x, shot.y); ctx.rotate(shot.vx < 0 ? Math.PI : 0);
+        ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.ellipse(0, 0, 10, 4, -0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#166534'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-7, 2); ctx.lineTo(7, -2); ctx.stroke();
+        ctx.restore();
       });
 
       flyingEnemies.forEach(function (fe) {
@@ -2075,18 +2207,26 @@
     }
     bindHold('tc-left', function () { keys.left = true; }, function () { keys.left = false; });
     bindHold('tc-right', function () { keys.right = true; }, function () { keys.right = false; });
+    bindHold('tc-crouch', function () { keys.down = true; }, function () { keys.down = false; });
     bindHold('tc-jump', function () { unlockAudio(); jumpQueued = true; }, function () {});
     bindHold('tc-smoke', function () { triggerSmokePuff(); }, function () {});
+    bindHold('tc-grass', function () { triggerGrassShot(); }, function () {});
 
     window.addEventListener('keydown', function (e) {
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = true;
       if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = true;
+      if (e.code === 'ArrowDown' || e.code === 'KeyS') { keys.down = true; e.preventDefault(); }
       if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') && mode === 'playing') { e.preventDefault(); unlockAudio(); jumpQueued = true; }
       if ((e.code === 'KeyF' || e.code === 'KeyE' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') && mode === 'playing') triggerSmokePuff();
+      if (e.code === 'KeyG' && mode === 'playing') triggerGrassShot();
     });
     window.addEventListener('keyup', function (e) {
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') keys.left = false;
       if (e.code === 'ArrowRight' || e.code === 'KeyD') keys.right = false;
+      if (e.code === 'ArrowDown' || e.code === 'KeyS') keys.down = false;
+    });
+    window.addEventListener('blur', function () {
+      keys.left = false; keys.right = false; keys.down = false;
     });
 
     /* Doppio tocco Fullscreen Orizzontale */
